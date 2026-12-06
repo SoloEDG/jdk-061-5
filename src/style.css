@@ -114,3 +114,57 @@ input[type=range] { width: 100%; margin: 0; accent-color: var(--accent); cursor:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
 }
+
+/* —— 凸纹偏折测量台 —— */
+.camera-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 6px;
+  margin-top: 10px;
+}
+.camera-cell {
+  min-height: 0;
+  padding: 0;
+  font: 12px var(--mono);
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #2a2333;
+}
+.camera-cell.active { color: #251b28; background: var(--accent); border-color: var(--accent); font-weight: 700; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; padding: 4px 8px; }
+.toggle input { accent-color: var(--accent); width: 15px; height: 15px; }
+.frames.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.frame small { display: block; color: var(--muted); font-size: 9px; }
+.frame canvas { width: 100%; height: auto; border-radius: 3px; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.stat { background: #2a2333; border: 1px solid var(--rule); border-radius: 9px; padding: 10px; text-align: center; }
+.stat b { font-size: 24px; font-family: var(--mono); display: block; }
+.stat span { font-size: 11px; color: var(--muted); }
+.legend { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 7px; }
+.legend li { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.legend em { margin-left: auto; font-style: normal; color: var(--muted); font: 12px var(--mono); }
+.mono { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.6; }
+.mono b { color: var(--ink); }
+.node-detail { max-height: 70vh; overflow: auto; }
+.candidates { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.candidates code, .trace-card code { background: #2a2333; border: 1px solid var(--rule); border-radius: 5px; padding: 2px 6px; font: 11px var(--mono); }
+.trace-list h3 { font-size: 13px; margin: 12px 0 8px; color: var(--accent); }
+.trace-card { border: 1px solid var(--rule); border-radius: 9px; padding: 9px 10px; margin-bottom: 8px; background: #1c1926; }
+.trace-card header { display: flex; align-items: center; gap: 7px; }
+.trace-card header i { width: 9px; height: 9px; border-radius: 50%; }
+.trace-card header code { margin-left: auto; }
+.trace-card p { font-size: 12px; color: var(--muted); line-height: 1.55; margin: 6px 0; }
+.trace-card .small { font-size: 11px; }
+.trace-card summary { cursor: pointer; font-size: 12px; color: var(--accent); }
+.trace-rows { list-style: none; padding: 6px 0 0; margin: 0; display: grid; gap: 4px; }
+.trace-rows li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; }
+.trace-rows em { margin-left: auto; font-style: normal; }
+.muted { color: var(--muted); }
+.picture canvas { cursor: crosshair; }
